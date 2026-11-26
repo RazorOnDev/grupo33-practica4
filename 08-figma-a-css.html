@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Presentación final de PádelYa (Grupo 33, IPO). Card 8: De Figma a CSS.">
+    <title>08 · De Figma a CSS | Grupo 33 · PádelYa</title>
+    <link rel="icon" href="images/logo-padelya.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+    <header class="barra">
+        <nav class="barra__nav" aria-label="Navegación entre cards">
+            <a class="barra__marca" href="./index.html">
+                <img src="images/logo-padelya.png" alt="Logo de PádelYa: pala de pádel lima sobre fondo azul noche" width="36" height="36">
+                <span>Pádel<span class="ya">Ya</span> · Grupo 33</span>
+            </a>
+            <p class="barra__paso" aria-label="Card 8 de 11">08 / 11</p>
+            <div class="barra__enlaces">
+                <a class="enlace-nav" href="./07-html.html" rel="prev">← Anterior</a>
+                <a class="enlace-nav enlace-nav--siguiente" href="./09-css-fragmento.html" rel="next">Siguiente →</a>
+            </div>
+        </nav>
+        <div class="progreso" style="--paso: 8" aria-hidden="true"></div>
+    </header>
+    <main class="card">
+        <h1 class="card__titulo"><span class="card__num">08</span>De Figma a CSS</h1>
+        <div class="card__cuerpo columnas columnas--2">
+            <div class="pila">
+                <div class="tipografia">
+                    <span class="tipografia__aa" aria-hidden="true">Aa</span>
+                    <div>
+                        <p><strong>Inter</strong> (sans-serif)</p>
+                        <p class="pesos"><span class="peso-400">Regular: textos</span> <span class="peso-600">Semibold: etiquetas</span> <span class="peso-800">Bold: títulos y botones</span></p>
+                    </div>
+                </div>
+                <div class="muestras" aria-label="Paleta de colores">
+                    <div class="muestra"><span class="muestra__color" style="background-color: #0B1C33"></span><strong>Azul noche</strong><code>#0B1C33</code></div>
+                    <div class="muestra"><span class="muestra__color" style="background-color: #BFFF00"></span><strong>Lima</strong><code>#BFFF00</code></div>
+                    <div class="muestra"><span class="muestra__color" style="background-color: #0B418A"></span><strong>Selección</strong><code>#0B418A</code></div>
+                    <div class="muestra"><span class="muestra__color" style="background-color: #F3F3F3"></span><strong>Fondo</strong><code>#F3F3F3</code></div>
+                    <div class="muestra"><span class="muestra__color" style="background-color: #FFFFFF"></span><strong>Tarjeta</strong><code>#FFFFFF</code></div>
+                    <div class="muestra"><span class="muestra__color" style="background-color: #FEF2F2"></span><strong>Error</strong><code>#FEF2F2</code></div>
+                </div>
+            </div>
+            <div class="pila">
+<pre class="codigo" aria-label="Variables CSS con la paleta y la tipografía de Figma"><code><span class="tk-sel">:root</span> {
+  <span class="tk-prop">--azul-noche</span>: <span class="tk-val">#0B1C33</span>;
+  <span class="tk-prop">--lima</span>: <span class="tk-val">#BFFF00</span>;
+  <span class="tk-prop">--azul-seleccion</span>: <span class="tk-val">#0B418A</span>;
+  <span class="tk-prop">--gris-fondo</span>: <span class="tk-val">#F3F3F3</span>;
+  <span class="tk-prop">--error-fondo</span>: <span class="tk-val">#FEF2F2</span>;
+}
+<span class="tk-sel">body</span> {
+  <span class="tk-prop">font-family</span>: <span class="tk-val">"Inter", sans-serif</span>;
+  <span class="tk-prop">color</span>: <span class="tk-val">var(--azul-noche)</span>;
+  <span class="tk-prop">background-color</span>: <span class="tk-val">var(--gris-fondo)</span>;
+}</code></pre>
+                <p class="secundario">Esta misma presentación usa estas variables en <code>styles/style.css</code>.</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

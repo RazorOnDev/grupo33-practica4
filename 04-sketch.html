@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Presentación final de PádelYa (Grupo 33, IPO). Card 4: Sketch.">
+    <title>04 · Sketch | Grupo 33 · PádelYa</title>
+    <link rel="icon" href="images/logo-padelya.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+    <header class="barra">
+        <nav class="barra__nav" aria-label="Navegación entre cards">
+            <a class="barra__marca" href="./index.html">
+                <img src="images/logo-padelya.png" alt="Logo de PádelYa: pala de pádel lima sobre fondo azul noche" width="36" height="36">
+                <span>Pádel<span class="ya">Ya</span> · Grupo 33</span>
+            </a>
+            <p class="barra__paso" aria-label="Card 4 de 11">04 / 11</p>
+            <div class="barra__enlaces">
+                <a class="enlace-nav" href="./03-benchmarking.html" rel="prev">← Anterior</a>
+                <a class="enlace-nav enlace-nav--siguiente" href="./05-figma-componentes.html" rel="next">Siguiente →</a>
+            </div>
+        </nav>
+        <div class="progreso" style="--paso: 4" aria-hidden="true"></div>
+    </header>
+    <main class="card">
+        <h1 class="card__titulo"><span class="card__num">04</span>Sketch</h1>
+        <div class="card__cuerpo pila">
+            <figure class="media">
+                <img src="images/sketch-a-mano.jpg" alt="Sketch a mano de las cinco pantallas de PádelYa unidas con flechas: búsqueda, club y hora, material e invitados, revisión y pago, y reserva confirmada">
+                <figcaption>Sketch a mano (Práctica 1): 4 pasos de reserva + pantalla de confirmación.</figcaption>
+            </figure>
+            <p class="destacado"><strong>Al pasar a Figma</strong> la búsqueda inicial dejó de contar como paso (de 4 a <strong>3 pasos con barra de progreso</strong>) y el botón «¿Cómo pagas?» se convirtió en opciones visibles con el precio por persona.</p>
+        </div>
+    </main>
+</body>
+</html>

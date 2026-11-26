@@ -1,0 +1,757 @@
+/* ==========================================================
+   Grupo 33 · PádelYa — Presentación final (Práctica 4 IPO)
+   Hoja de estilos única compartida por las 11 cards.
+   La paleta y la tipografía son las mismas que usamos en Figma.
+   ========================================================== */
+
+/* ---------- 1. Variables (paleta y tipografía de Figma) ---------- */
+:root {
+    --azul-noche: #0B1C33;      /* cabecera, texto principal, estado seleccionado */
+    --azul-pista: #122E54;      /* fondo de la barra de progreso */
+    --azul-seleccion: #0B418A;  /* borde de la tarjeta seleccionada */
+    --lima: #BFFF00;            /* botón principal, progreso, "Ya" del logo */
+    --gris-fondo: #F3F3F3;      /* fondo de las pantallas */
+    --blanco: #FFFFFF;          /* tarjetas */
+    --gris-texto: #4A5568;      /* texto secundario (contraste 7:1 sobre el fondo) */
+    --gris-borde: #D5D9E0;
+    --error-fondo: #FEF2F2;
+    --error-texto: #5A1819;
+
+    --fuente: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --fuente-codigo: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    /* Tamaños mínimos del enunciado: 40 / 24 / 18 px. Crecen con la altura de la pantalla. */
+    --fs-titulo: clamp(2.5rem, 1.5rem + 2.2vh, 3.5rem);
+    --fs-principal: clamp(1.5rem, 0.9rem + 1.6vh, 2rem);
+    --fs-secundario: clamp(1.125rem, 0.7rem + 1.1vh, 1.5rem);
+
+    --radio: 0.875rem;
+    --hueco: clamp(1rem, 2.4vh, 2rem);
+    --margen-card: clamp(1.5rem, 3vw, 3.5rem);
+    --alto-util: calc(100vh - 13rem);   /* altura aprox. del cuerpo de la card */
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: var(--fuente);
+    font-size: var(--fs-principal);
+    line-height: 1.3;
+    color: var(--azul-noche);
+    background-color: var(--gris-fondo);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+strong {
+    font-weight: 700;
+}
+
+code {
+    font-family: var(--fuente-codigo);
+    font-size: max(0.85em, 1.125rem);   /* nunca por debajo de 18 px */
+    background-color: #E4E8EF;
+    padding: 0.05em 0.3em;
+    border-radius: 0.3em;
+}
+
+/* ---------- 3. Barra de navegación (igual que la cabecera de la app) ---------- */
+.barra {
+    flex-shrink: 0;
+    background-color: var(--azul-noche);
+    color: var(--blanco);
+}
+
+.barra__nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.6rem var(--margen-card);
+}
+
+.barra__marca {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--blanco);
+    font-size: var(--fs-secundario);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.barra__marca img {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+}
+
+.ya {
+    color: var(--lima);
+}
+
+.barra__paso {
+    margin-left: auto;
+    font-size: var(--fs-secundario);
+    font-variant-numeric: tabular-nums;
+    color: #C9D2E0;
+}
+
+.barra__enlaces {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.enlace-nav {
+    display: inline-block;
+    min-width: 8.5rem;
+    padding: 0.45rem 1rem;
+    border: 2px solid #3A4E6B;
+    border-radius: 0.6rem;
+    color: var(--blanco);
+    font-size: var(--fs-secundario);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.enlace-nav:hover {
+    border-color: var(--blanco);
+}
+
+.enlace-nav--siguiente {
+    background-color: var(--lima);
+    border-color: var(--lima);
+    color: var(--azul-noche);
+}
+
+.enlace-nav--siguiente:hover {
+    background-color: #D4FF4D;
+    border-color: #D4FF4D;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--lima);
+    outline-offset: 3px;
+}
+
+/* Barra de progreso: el ancho depende de --paso (1 a 11) que pone cada página */
+.progreso {
+    height: 0.4rem;
+    margin: 0 var(--margen-card) 0.6rem;
+    background-color: var(--azul-pista);
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.progreso::before {
+    content: "";
+    display: block;
+    height: 100%;
+    width: calc(var(--paso) / 11 * 100%);
+    background-color: var(--lima);
+    border-radius: 1rem;
+}
+
+/* ---------- 4. Card (la diapositiva) ---------- */
+.card {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hueco);
+    padding: var(--hueco) var(--margen-card) calc(var(--hueco) * 1.1);
+}
+
+.card__titulo {
+    flex-shrink: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    font-size: var(--fs-titulo);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.card__num {
+    font-size: 0.55em;
+    font-weight: 700;
+    color: var(--azul-noche);
+    background-color: var(--lima);
+    padding: 0.1em 0.45em;
+    border-radius: 0.4em;
+    letter-spacing: 0;
+}
+
+.card__cuerpo {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* ---------- 5. Rejillas de maquetación ---------- */
+.columnas {
+    display: grid;
+    gap: var(--hueco) calc(var(--hueco) * 1.5);
+    height: 100%;
+    min-height: 0;
+}
+
+.columnas > * {
+    min-height: 0;
+}
+
+.columnas--2 { grid-template-columns: 1fr 1fr; }
+.columnas--media-texto { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+.columnas--movil-texto { grid-template-columns: auto minmax(0, 1fr); }
+.columnas--tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.columnas--componentes { grid-template-columns: calc(var(--alto-util) * 0.46) minmax(0, 0.8fr) minmax(0, 1.2fr); }
+
+.pila {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hueco);
+    min-height: 0;
+    height: 100%;
+}
+
+.centrado-v {
+    justify-content: center;
+}
+
+/* ---------- 6. Textos y listas ---------- */
+.subtitulo {
+    font-size: var(--fs-principal);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.secundario,
+figcaption {
+    font-size: var(--fs-secundario);
+    color: var(--gris-texto);
+    line-height: 1.3;
+}
+
+.lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55em;
+}
+
+.lista li {
+    position: relative;
+    padding-left: 1.15em;
+}
+
+.lista li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.42em;
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 0.15em;
+    background-color: var(--azul-noche);
+    box-shadow: 0.12em 0.12em 0 var(--lima);
+}
+
+.lista--compacta {
+    gap: 0.35em;
+}
+
+.destacado {
+    padding: 0.9rem 1.25rem;
+    background-color: var(--blanco);
+    border-left: 0.45rem solid var(--lima);
+    border-radius: 0 var(--radio) var(--radio) 0;
+    box-shadow: 0 1px 3px rgba(11, 28, 51, 0.08);
+}
+
+.destacado--oscuro {
+    background-color: var(--azul-noche);
+    color: var(--blanco);
+}
+
+.etiqueta {
+    display: inline-block;
+    font-size: var(--fs-secundario);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gris-texto);
+}
+
+/* ---------- 7. Imágenes y figuras ---------- */
+.media {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 0;
+    height: 100%;
+}
+
+.media img {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 10px rgba(11, 28, 51, 0.18));
+}
+
+.media figcaption {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+/* Captura de móvil: el ancho de la columna sale de la altura disponible
+   (proporción 402 × 874 de las pantallas de Figma); object-fit evita deformarla */
+.movil {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.movil img {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 12px rgba(11, 28, 51, 0.22));
+}
+
+.movil figcaption {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+/* ---------- 8. Card 1: portada ---------- */
+.portada {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: calc(var(--hueco) * 2);
+    height: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+}
+
+.portada__logo {
+    width: clamp(10rem, 30vh, 18rem);
+    height: auto;
+    border-radius: 2rem;
+    box-shadow: 0 10px 30px rgba(11, 28, 51, 0.25);
+}
+
+.portada__grupo {
+    display: inline-block;
+    padding: 0.2em 0.7em;
+    background-color: var(--azul-noche);
+    color: var(--lima);
+    border-radius: 0.5em;
+    font-size: var(--fs-principal);
+    font-weight: 800;
+}
+
+.portada__titulo {
+    margin: 0.3em 0 0.15em;
+    font-size: clamp(3.5rem, 2rem + 6vh, 6rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+
+.portada__lema {
+    font-size: var(--fs-principal);
+    color: var(--gris-texto);
+}
+
+.miembros {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: var(--hueco);
+}
+
+.miembros li {
+    padding: 0.35em 0.8em;
+    background-color: var(--blanco);
+    border: 2px solid var(--gris-borde);
+    border-radius: 0.6em;
+    font-size: var(--fs-secundario);
+    font-weight: 600;
+}
+
+/* ---------- 9. Card 2: PACT ---------- */
+.pact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--hueco) * 0.75);
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.pact__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1.1rem;
+    background-color: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: 0 1px 3px rgba(11, 28, 51, 0.08);
+}
+
+.pact__letra {
+    display: grid;
+    place-items: center;
+    width: 2.4em;
+    height: 2.4em;
+    border-radius: 0.6rem;
+    background-color: var(--azul-noche);
+    color: var(--lima);
+    font-size: var(--fs-principal);
+    font-weight: 900;
+}
+
+.pact__item h2 {
+    font-size: var(--fs-secundario);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gris-texto);
+}
+
+/* ---------- 10. Card 3: benchmarking ---------- */
+.referencias {
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    height: 100%;
+    min-height: 0;
+}
+
+.referencia {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    min-height: 0;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--blanco);
+    border-radius: var(--radio);
+}
+
+.referencia img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+}
+
+.referencia figcaption strong {
+    display: block;
+    color: var(--azul-noche);
+}
+
+/* Variantes de componentes (card 5): las capturas se encogen si falta altura */
+.variantes {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hueco) * 0.75);
+    min-height: 0;
+}
+
+.variantes img {
+    max-height: calc(var(--alto-util) * 0.2);
+    width: auto;
+    max-width: 100%;
+}
+
+/* ---------- 11. Card 6: comparación de versiones ---------- */
+.versiones {
+    display: grid;
+    grid-template-columns: calc(var(--alto-util) * 0.54) calc(var(--alto-util) * 0.46);
+    gap: 1.25rem;
+    height: 100%;
+    min-height: 0;
+}
+
+/* ---------- 12. Bloques de código ---------- */
+.codigo {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    background-color: var(--azul-noche);
+    color: #E8EDF5;
+    border-radius: var(--radio);
+    font-family: var(--fuente-codigo);
+    font-size: var(--fs-secundario);
+    line-height: 1.4;
+    overflow: hidden;
+    white-space: pre;
+    flex-shrink: 0;
+}
+
+.codigo code {
+    font-size: inherit;
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+.codigo__titulo {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: var(--fuente);
+    font-size: var(--fs-secundario);
+    font-weight: 700;
+    color: #9FB0C8;
+}
+
+.tk-sel  { color: var(--lima); }
+.tk-prop { color: #8EC5FF; }
+.tk-val  { color: #FFD38A; }
+.tk-tag  { color: #FF9EB1; }
+.tk-attr { color: #8EC5FF; }
+.tk-str  { color: #B7F5A4; }
+.tk-com  { color: #9FB0C8; font-style: italic; }
+
+/* ---------- 13. Card 8: paleta y tipografía ---------- */
+.muestras {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+}
+
+.muestra {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: var(--fs-secundario);
+    line-height: 1.2;
+}
+
+.muestra__color {
+    height: clamp(2.5rem, 7vh, 4.5rem);
+    border-radius: 0.6rem;
+    border: 2px solid var(--gris-borde);
+}
+
+.tipografia {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.75rem 1.1rem;
+    background-color: var(--blanco);
+    border-radius: var(--radio);
+}
+
+.tipografia__aa {
+    font-size: clamp(3.5rem, 2rem + 5vh, 5.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.pesos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    font-size: var(--fs-secundario);
+}
+
+.peso-400 { font-weight: 400; }
+.peso-600 { font-weight: 600; }
+.peso-800 { font-weight: 800; }
+
+/* ---------- 14. Card 9: el componente real del proyecto ---------- */
+/* Es la misma regla que se explica en la card 9 */
+.btn-primario {
+    display: block;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background-color: var(--lima);
+    color: var(--azul-noche);
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 0.75rem;
+}
+
+.comparar-boton {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    padding: 1rem 1.25rem;
+    background-color: var(--blanco);
+    border-radius: var(--radio);
+}
+
+.comparar-boton img {
+    width: 100%;
+}
+
+/* ---------- 15. Card 10: dificultades ---------- */
+.bloque {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.1rem 1.3rem;
+    background-color: var(--blanco);
+    border-radius: var(--radio);
+    border-top: 0.45rem solid var(--azul-noche);
+    box-shadow: 0 1px 3px rgba(11, 28, 51, 0.08);
+    align-self: start;
+}
+
+.bloque--lima {
+    border-top-color: var(--lima);
+}
+
+.bloque__icono {
+    font-size: var(--fs-titulo);
+    line-height: 1;
+}
+
+/* ---------- 16. Card 11: recorrido ---------- */
+.recorrido {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.6rem;
+    counter-reset: fase;
+}
+
+.recorrido li {
+    position: relative;
+    padding: 0.7rem 0.9rem;
+    background-color: var(--azul-noche);
+    color: var(--blanco);
+    border-radius: var(--radio);
+    counter-increment: fase;
+}
+
+.recorrido li::after {
+    content: "";
+    position: absolute;
+    right: -0.6rem;
+    top: 50%;
+    width: 0.6rem;
+    height: 0.25rem;
+    background-color: var(--lima);
+    transform: translateY(-50%);
+}
+
+.recorrido li:last-child::after {
+    display: none;
+}
+
+.recorrido strong {
+    display: block;
+    font-size: var(--fs-principal);
+    color: var(--lima);
+}
+
+.recorrido strong::before {
+    content: counter(fase) ". ";
+    color: #9FB0C8;
+}
+
+.recorrido span {
+    font-size: var(--fs-secundario);
+    color: #DCE3EE;
+}
+
+.gracias {
+    font-size: var(--fs-principal);
+    font-weight: 800;
+    text-align: right;
+}
+
+/* ---------- 17a. Pantallas bajas (zoom alto + barras del navegador) ---------- */
+@media (max-height: 640px) and (min-width: 901px) {
+    :root {
+        --hueco: 0.8rem;
+    }
+
+    .lista {
+        gap: 0.35em;
+    }
+
+    .codigo {
+        padding: 0.7rem 1rem;
+    }
+
+    .barra__nav {
+        padding-top: 0.45rem;
+        padding-bottom: 0.45rem;
+    }
+}
+
+/* ---------- 17. Pantallas estrechas (fuera del proyector) ---------- */
+@media (max-width: 900px) {
+    body {
+        height: auto;
+        min-height: 100dvh;
+        overflow: auto;
+    }
+
+    .barra__nav {
+        flex-wrap: wrap;
+    }
+
+    .columnas,
+    .portada,
+    .pact,
+    .recorrido,
+    .versiones,
+    .muestras {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .movil img {
+        height: 60vh;
+        flex: none;
+    }
+
+    .columnas--componentes,
+    .versiones {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- 18. Ajustes de la portada ---------- */
+.ya-oscuro {
+    padding: 0 0.1em;
+    background-color: var(--lima);
+    border-radius: 0.15em;
+}
+
+.portada__pie {
+    margin-top: var(--hueco);
+}

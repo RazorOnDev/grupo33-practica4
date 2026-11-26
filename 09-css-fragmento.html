@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Presentación final de PádelYa (Grupo 33, IPO). Card 9: Fragmento de CSS.">
+    <title>09 · Fragmento de CSS | Grupo 33 · PádelYa</title>
+    <link rel="icon" href="images/logo-padelya.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+    <header class="barra">
+        <nav class="barra__nav" aria-label="Navegación entre cards">
+            <a class="barra__marca" href="./index.html">
+                <img src="images/logo-padelya.png" alt="Logo de PádelYa: pala de pádel lima sobre fondo azul noche" width="36" height="36">
+                <span>Pádel<span class="ya">Ya</span> · Grupo 33</span>
+            </a>
+            <p class="barra__paso" aria-label="Card 9 de 11">09 / 11</p>
+            <div class="barra__enlaces">
+                <a class="enlace-nav" href="./08-figma-a-css.html" rel="prev">← Anterior</a>
+                <a class="enlace-nav enlace-nav--siguiente" href="./10-dificultades.html" rel="next">Siguiente →</a>
+            </div>
+        </nav>
+        <div class="progreso" style="--paso: 9" aria-hidden="true"></div>
+    </header>
+    <main class="card">
+        <h1 class="card__titulo"><span class="card__num">09</span>Fragmento de CSS</h1>
+        <div class="card__cuerpo columnas columnas--2">
+<pre class="codigo" aria-label="Regla CSS de la clase btn-primario"><code><span class="tk-com">/* Botón principal (CTA lima) */</span>
+<span class="tk-sel">.btn-primario</span> {
+  <span class="tk-prop">display</span>: <span class="tk-val">block</span>;
+  <span class="tk-prop">width</span>: <span class="tk-val">100%</span>;
+  <span class="tk-prop">padding</span>: <span class="tk-val">1rem 1.5rem</span>;
+  <span class="tk-prop">background-color</span>: <span class="tk-val">var(--lima)</span>;
+  <span class="tk-prop">color</span>: <span class="tk-val">var(--azul-noche)</span>;
+  <span class="tk-prop">font-weight</span>: <span class="tk-val">700</span>;
+  <span class="tk-prop">font-size</span>: <span class="tk-val">1.5rem</span>;
+  <span class="tk-prop">text-align</span>: <span class="tk-val">center</span>;
+  <span class="tk-prop">text-decoration</span>: <span class="tk-val">none</span>;
+  <span class="tk-prop">border-radius</span>: <span class="tk-val">0.75rem</span>;
+}</code></pre>
+            <div class="pila">
+                <ul class="lista">
+                    <li><strong>Selector:</strong> la clase <code>.btn-primario</code>, porque el botón se repite en todas las pantallas.</li>
+                    <li><strong>Se aplica a</strong> «Ver pistas», «Continuar» y «Pagar y confirmar».</li>
+                </ul>
+<pre class="codigo" aria-label="Elemento HTML al que se aplica la clase"><code><span class="tk-tag">&lt;a</span> <span class="tk-attr">class</span>=<span class="tk-str">"btn-primario"</span>
+   <span class="tk-attr">href</span>=<span class="tk-str">"./03_paso3.html"</span><span class="tk-tag">&gt;</span>Continuar<span class="tk-tag">&lt;/a&gt;</span></code></pre>
+                <div class="comparar-boton">
+                    <span class="secundario">Figma</span>
+                    <img src="images/comp-boton.png" alt="Botón «Ver pistas disponibles» en Figma: fondo lima, texto azul noche en negrita y esquinas redondeadas">
+                    <span class="secundario">CSS</span>
+                    <span class="btn-primario">Continuar</span>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
