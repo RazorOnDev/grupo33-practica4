@@ -3,46 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Presentación final de PádelYa (Grupo 33, IPO). Card 7: HTML.">
     <title>07 · HTML | Grupo 33 · PádelYa</title>
     <link rel="icon" href="images/logo-padelya.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
     <link rel="stylesheet" href="./styles/style.css">
 </head>
 <body>
-    <header class="barra">
-        <nav class="barra__nav" aria-label="Navegación entre cards">
-            <a class="barra__marca" href="./index.html">
-                <img src="images/logo-padelya.png" alt="Logo de PádelYa: pala de pádel lima sobre fondo azul noche" width="36" height="36">
+    <header>
+        <nav>
+            <a class="marca" href="./index.html">
+                <img src="images/logo-padelya.png" alt="Logo de PádelYa" width="36" height="36">
                 <span>Pádel<span class="ya">Ya</span> · Grupo 33</span>
             </a>
-            <p class="barra__paso" aria-label="Card 7 de 11">07 / 11</p>
-            <div class="barra__enlaces">
-                <a class="enlace-nav" href="./06-figma-error.html" rel="prev">← Anterior</a>
-                <a class="enlace-nav enlace-nav--siguiente" href="./08-figma-a-css.html" rel="next">Siguiente →</a>
+            <p class="contador">07 / 11</p>
+            <div class="enlaces">
+                <a class="boton-nav" href="./06-figma-error.html">← Anterior</a>
+                <a class="boton-nav siguiente" href="./08-figma-a-css.html">Siguiente →</a>
             </div>
         </nav>
-        <div class="progreso" style="--paso: 7" aria-hidden="true"></div>
+        <div class="progreso">
+            <div class="relleno" style="width: 64%"></div>
+        </div>
     </header>
-    <main class="card">
-        <h1 class="card__titulo"><span class="card__num">07</span>HTML</h1>
-        <div class="card__cuerpo columnas columnas--media-texto">
-            <figure class="media">
-                <img src="images/html-sin-estilos.png" alt="Página 03_paso3.html de la Práctica 3 vista en el navegador sin CSS: títulos, botones y campo de correo con el estilo por defecto">
-                <figcaption><code>03_paso3.html</code> (Práctica 3) sin estilos</figcaption>
+    <main>
+        <h1><span class="num">07</span>HTML</h1>
+        <div class="fila">
+            <figure class="izquierda">
+                <img class="captura movil" src="images/html-sin-estilos.png" alt="Página 03_paso3.html de la Práctica 3 vista en el navegador sin CSS: títulos, botones y campo de correo con el estilo por defecto">
+                <figcaption>03_paso3.html (Práctica 3) sin estilos</figcaption>
             </figure>
-            <div class="pila">
-<pre class="codigo" aria-label="Fragmento de HTML del formulario de invitados"><code><span class="tk-tag">&lt;h3&gt;</span>Invita a tus compañeros<span class="tk-tag">&lt;/h3&gt;</span>
-<span class="tk-tag">&lt;label</span> <span class="tk-attr">for</span>=<span class="tk-str">"email"</span><span class="tk-tag">&gt;</span>Correo electrónico<span class="tk-tag">&lt;/label&gt;</span>
-<span class="tk-tag">&lt;input</span> <span class="tk-attr">id</span>=<span class="tk-str">"email"</span> <span class="tk-attr">type</span>=<span class="tk-str">"email"</span>
-       <span class="tk-attr">placeholder</span>=<span class="tk-str">"nombre@correo.com"</span> <span class="tk-tag">/&gt;</span>
-<span class="tk-tag">&lt;button&gt;</span>Añadir<span class="tk-tag">&lt;/button&gt;</span>
-<span class="tk-tag">&lt;p&gt;</span>Recibirán un enlace para unirse.<span class="tk-tag">&lt;/p&gt;</span></code></pre>
-                <ul class="lista">
-                    <li><code>label for</code> + <code>id</code>: el texto queda ligado al campo (lector de pantalla y clic).</li>
-                    <li><code>type="email"</code> valida el formato y abre el teclado con «@»: base del caso de error.</li>
+            <div>
+<pre class="codigo"><span class="c-tag">&lt;h3&gt;</span>Invita a tus compañeros<span class="c-tag">&lt;/h3&gt;</span>
+<span class="c-tag">&lt;label</span> <span class="c-prop">for</span>=<span class="c-str">"email"</span><span class="c-tag">&gt;</span>Correo electrónico<span class="c-tag">&lt;/label&gt;</span>
+<span class="c-tag">&lt;input</span> <span class="c-prop">id</span>=<span class="c-str">"email"</span> <span class="c-prop">type</span>=<span class="c-str">"email"</span>
+       <span class="c-prop">placeholder</span>=<span class="c-str">"nombre@correo.com"</span> <span class="c-tag">/&gt;</span>
+<span class="c-tag">&lt;button&gt;</span>Añadir<span class="c-tag">&lt;/button&gt;</span>
+<span class="c-tag">&lt;p&gt;</span>Recibirán un enlace para unirse al partido.<span class="c-tag">&lt;/p&gt;</span></pre>
+                <ul class="lista" separado>
+                    <li><code>label for</code> + <code>id</code>: el texto queda vinculado al campo de texto.</li>
+                    <li><code>type="email"</code> valida el formato y abre el teclado con «@»</li>
                     <li><code>&lt;button&gt;</code> para acciones, <code>&lt;a&gt;</code> para cambiar de paso; títulos <code>h1 → h2 → h3</code>.</li>
                 </ul>
             </div>

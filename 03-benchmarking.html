@@ -3,63 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Presentación final de PádelYa (Grupo 33, IPO). Card 3: Benchmarking.">
     <title>03 · Benchmarking | Grupo 33 · PádelYa</title>
     <link rel="icon" href="images/logo-padelya.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
     <link rel="stylesheet" href="./styles/style.css">
 </head>
 <body>
-    <header class="barra">
-        <nav class="barra__nav" aria-label="Navegación entre cards">
-            <a class="barra__marca" href="./index.html">
-                <img src="images/logo-padelya.png" alt="Logo de PádelYa: pala de pádel lima sobre fondo azul noche" width="36" height="36">
+    <header>
+        <nav>
+            <a class="marca" href="./index.html">
+                <img src="images/logo-padelya.png" alt="Logo de PádelYa" width="36" height="36">
                 <span>Pádel<span class="ya">Ya</span> · Grupo 33</span>
             </a>
-            <p class="barra__paso" aria-label="Card 3 de 11">03 / 11</p>
-            <div class="barra__enlaces">
-                <a class="enlace-nav" href="./02-proyecto.html" rel="prev">← Anterior</a>
-                <a class="enlace-nav enlace-nav--siguiente" href="./04-sketch.html" rel="next">Siguiente →</a>
+            <p class="contador">03 / 11</p>
+            <div class="enlaces">
+                <a class="boton-nav" href="./02-proyecto.html">← Anterior</a>
+                <a class="boton-nav siguiente" href="./04-sketch.html">Siguiente →</a>
             </div>
         </nav>
-        <div class="progreso" style="--paso: 3" aria-hidden="true"></div>
+        <div class="progreso">
+            <div class="relleno" style="width: 27%"></div>
+        </div>
     </header>
-    <main class="card">
-        <h1 class="card__titulo"><span class="card__num">03</span>Benchmarking</h1>
-        <div class="card__cuerpo columnas columnas--media-texto">
-            <div class="referencias">
-                <figure class="referencia">
-                    <img src="images/bench-playtomic-parrilla.png" alt="Captura de Playtomic: parrilla con todas las pistas y horas del día, las ocupadas en gris">
-                    <figcaption><strong>Playtomic</strong> Parrilla de horarios: rápida, pero satura en móvil.</figcaption>
+    <main>
+        <h1><span class="num">03</span>Benchmarking</h1>
+        <div class="fila">
+            <div class="izquierda estrecha">
+                <figure class="caja referencia">
+                    <div class="miniatura"><img src="images/bench-playtomic-parrilla.png" alt="Captura de Playtomic: parrilla con todas las pistas y horas del día, las ocupadas en gris"></div>
+                    <figcaption><strong>Playtomic</strong><br>Parrilla de horarios: rápida, pero satura en móvil.</figcaption>
                 </figure>
-                <figure class="referencia">
-                    <img src="images/bench-booksy-paso-a-paso.png" alt="Captura de Booksy: primero se elige el día y después aparecen las horas libres">
-                    <figcaption><strong>Booksy</strong> Fecha y hora paso a paso: limpio y guiado.</figcaption>
+                <figure class="caja referencia">
+                    <div class="miniatura"><img src="images/bench-booksy-paso-a-paso.png" alt="Captura de Booksy: primero se elige el día y después aparecen las horas libres"></div>
+                    <figcaption><strong>Booksy</strong><br>Fecha y hora paso a paso: limpio y guiado.</figcaption>
                 </figure>
-                <figure class="referencia">
-                    <img src="images/bench-playtomic-pago.png" alt="Captura del pago de Playtomic con material extra y precio total">
-                    <figcaption><strong>Playtomic</strong> Pago dividido y extras en una sola pantalla.</figcaption>
+                <figure class="caja referencia">
+                    <div class="miniatura"><img src="images/bench-playtomic-pago.png" alt="Captura del pago de Playtomic con material extra y precio total"></div>
+                    <figcaption><strong>Playtomic</strong><br>Pago dividido y extras en una sola pantalla.</figcaption>
                 </figure>
             </div>
-            <div class="pila">
+            <div>
                 <p class="secundario">Analizamos <strong>Playtomic</strong>, <strong>CourtBrain</strong> y <strong>Booksy</strong>.</p>
-                <section>
-                    <h2 class="subtitulo">Criterios comparados</h2>
-                    <ul class="lista lista--compacta">
-                        <li><strong>Eficiencia:</strong> clics hasta el pago.</li>
-                        <li><strong>Eficacia:</strong> añadir material e invitados sin errores.</li>
-                        <li><strong>Aprendizaje:</strong> entender calendario y filtros a la primera.</li>
-                    </ul>
-                </section>
-                <section>
-                    <h2 class="subtitulo">Decisiones de diseño</h2>
-                    <ul class="lista lista--compacta">
-                        <li>Nada de parrilla saturada: <strong>calendario paso a paso</strong> como Booksy.</li>
-                        <li><strong>Pantalla resumen</strong> con el total antes de pagar, sin sorpresas.</li>
-                    </ul>
-                </section>
+                <h2>Criterios comparados</h2>
+                <ul class="lista compacta">
+                    <li><strong>Eficiencia:</strong> clics necesarios para completar la reserva.</li>
+                    <li><strong>Eficacia:</strong> facilidad y capacidad de la interfaz para añadir material e invitados sin errores.</li>
+                    <li><strong>Aprendizaje:</strong> lo fácil o intuitivo que es entender el funcionamiento del calendario y filtros por primera vez.</li>
+                </ul>
+                <h2>Decisiones de diseño</h2>
+                <ul class="lista compacta">
+                    <li>Poca información de golpe: <strong>calendario paso a paso</strong> como Booksy y no saturar al usuario.</li>
+                    <li><strong>Pantalla resumen</strong> con el total antes de pagar y toda la información clara para que no haya sorpresas.</li>
+                </ul>
             </div>
         </div>
     </main>

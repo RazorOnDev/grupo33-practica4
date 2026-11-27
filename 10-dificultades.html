@@ -3,49 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Presentación final de PádelYa (Grupo 33, IPO). Card 10: Dificultades.">
     <title>10 · Dificultades | Grupo 33 · PádelYa</title>
     <link rel="icon" href="images/logo-padelya.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
     <link rel="stylesheet" href="./styles/style.css">
 </head>
 <body>
-    <header class="barra">
-        <nav class="barra__nav" aria-label="Navegación entre cards">
-            <a class="barra__marca" href="./index.html">
-                <img src="images/logo-padelya.png" alt="Logo de PádelYa: pala de pádel lima sobre fondo azul noche" width="36" height="36">
+    <header>
+        <nav>
+            <a class="marca" href="./index.html">
+                <img src="images/logo-padelya.png" alt="Logo de PádelYa" width="36" height="36">
                 <span>Pádel<span class="ya">Ya</span> · Grupo 33</span>
             </a>
-            <p class="barra__paso" aria-label="Card 10 de 11">10 / 11</p>
-            <div class="barra__enlaces">
-                <a class="enlace-nav" href="./09-css-fragmento.html" rel="prev">← Anterior</a>
-                <a class="enlace-nav enlace-nav--siguiente" href="./11-conclusiones.html" rel="next">Siguiente →</a>
+            <p class="contador">10 / 11</p>
+            <div class="enlaces">
+                <a class="boton-nav" href="./09-css-fragmento.html">← Anterior</a>
+                <a class="boton-nav siguiente" href="./11-conclusiones.html">Siguiente →</a>
             </div>
         </nav>
-        <div class="progreso" style="--paso: 10" aria-hidden="true"></div>
+        <div class="progreso">
+            <div class="relleno" style="width: 91%"></div>
+        </div>
     </header>
-    <main class="card">
-        <h1 class="card__titulo"><span class="card__num">10</span>Dificultades</h1>
-        <div class="card__cuerpo columnas columnas--tres">
-            <section class="bloque">
-                <h2 class="subtitulo">Lo más desafiante</h2>
-                <p>Mantener el mismo diseño en cada fase: el sketch tenía 4 pasos, Figma 3, y en HTML hubo que rehacer cada pantalla desde cero.</p>
+    <main class="apretado">
+        <h1><span class="num">10</span>Dificultades</h1>
+        <div class="fila arriba junta">
+            <section class="caja caja-junta borde-arriba ancho-igual">
+                <h2>Lo más desafiante</h2>
+                <p>Trabajar en el mismo repositorio compartido, ya que no nos dejaba compartir el mismo workspace de VS Code con Live Share. También entender algunas instrucciones de las prácticas o dudas que nos surgieron. Además empezamos diseñando el proyecto o la interfaz como si fuera para móvil y al final tuvimos que adaptarla para hacer el HTML en versión web o ordenador.</p>
             </section>
-            <section class="bloque">
-                <h2 class="subtitulo">Qué falló y cómo lo resolvimos</h2>
-                <ul class="lista lista--compacta">
-                    <li>Faltaba ayuda (heurística 10): propusimos un botón «?» con guía en cada paso.</li>
-                    <li>Copias sueltas en Figma metían errores de texto: pasamos a componentes con variantes.</li>
+            <section class="caja caja-junta borde-arriba ancho-igual">
+                <h2>Qué falló y cómo lo resolvimos</h2>
+                <ul class="lista compacta">
+                    <li>Faltaba ayuda (heurística 10): propusimos un botón «?» con guía en cada paso por si alguien se pierde.</li>
+                    <li>Live Share para trabajar todo el equipo: Aun que no fuera al mismo tiempo, utilizamos github.</li>
+                    <li>Hicimos un diseño para tamaño móvil durante la Práctica 1 y 2, así que cuando llegó la práctica de HTML tuvimos que adaptarlo.</li>
                 </ul>
             </section>
-            <section class="bloque bloque--lima">
-                <h2 class="subtitulo">Qué haríamos diferente</h2>
-                <ul class="lista lista--compacta">
-                    <li>Estilos y componentes en Figma desde el primer día.</li>
-                    <li>HTML semántico desde el inicio: <code>header</code>, <code>main</code>, <code>section</code>.</li>
+            <section class="caja caja-junta borde-arriba-lima ancho-igual">
+                <h2>Qué haríamos diferente</h2>
+                <ul class="lista compacta">
                     <li>Probar el prototipo con usuarios reales.</li>
+                    <li>Repartir mejor el trabajo en equipo o más organizado.</li>
+                    <li>Diseñar desde el principio para tamaño web de ordenador.</li>
+                    <li>Preguntar dudas antes y no a última hora.</li>
                 </ul>
             </section>
         </div>

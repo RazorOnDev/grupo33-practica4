@@ -3,37 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Presentación final de PádelYa (Grupo 33, IPO). Card 5: Figma: componentes y página más relevante.">
     <title>05 · Figma: componentes y página más relevante | Grupo 33 · PádelYa</title>
     <link rel="icon" href="images/logo-padelya.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
     <link rel="stylesheet" href="./styles/style.css">
 </head>
 <body>
-    <header class="barra">
-        <nav class="barra__nav" aria-label="Navegación entre cards">
-            <a class="barra__marca" href="./index.html">
-                <img src="images/logo-padelya.png" alt="Logo de PádelYa: pala de pádel lima sobre fondo azul noche" width="36" height="36">
+    <header>
+        <nav>
+            <a class="marca" href="./index.html">
+                <img src="images/logo-padelya.png" alt="Logo de PádelYa" width="36" height="36">
                 <span>Pádel<span class="ya">Ya</span> · Grupo 33</span>
             </a>
-            <p class="barra__paso" aria-label="Card 5 de 11">05 / 11</p>
-            <div class="barra__enlaces">
-                <a class="enlace-nav" href="./04-sketch.html" rel="prev">← Anterior</a>
-                <a class="enlace-nav enlace-nav--siguiente" href="./06-figma-error.html" rel="next">Siguiente →</a>
+            <p class="contador">05 / 11</p>
+            <div class="enlaces">
+                <a class="boton-nav" href="./04-sketch.html">← Anterior</a>
+                <a class="boton-nav siguiente" href="./06-figma-error.html">Siguiente →</a>
             </div>
         </nav>
-        <div class="progreso" style="--paso: 5" aria-hidden="true"></div>
+        <div class="progreso">
+            <div class="relleno" style="width: 45%"></div>
+        </div>
     </header>
-    <main class="card">
-        <h1 class="card__titulo"><span class="card__num">05</span>Figma: componentes y página más relevante</h1>
-        <div class="card__cuerpo columnas columnas--componentes">
-            <figure class="movil">
-                <img src="images/figma-02-club-hora.png" alt="Pantalla de Figma «Elige club, hora y duración» con tarjetas de club, franjas horarias, duración y botón Continuar" width="804" height="1748">
+    <main>
+        <h1><span class="num">05</span>Figma: componentes y página más relevante</h1>
+        <div class="fila">
+            <figure>
+                <img class="captura movil" src="images/figma-02-club-hora.png" alt="Pantalla de Figma «Elige club, hora y duración» con tarjetas de club, franjas horarias, duración y botón Continuar">
                 <figcaption>Página clave: elige club, hora y duración</figcaption>
             </figure>
-            <div class="variantes">
+            <div class="variantes ancho-igual">
                 <figure>
                     <img src="images/comp-hora.png" alt="Componente franja horaria con tres variantes: seleccionada en azul noche, ocupada tachada en gris y libre en blanco">
                     <figcaption><strong>Franja horaria:</strong> elegida · ocupada · libre</figcaption>
@@ -47,10 +46,10 @@
                     <figcaption><strong>Opción de pago:</strong> marcada · sin marcar</figcaption>
                 </figure>
             </div>
-            <ul class="lista">
+            <ul class="lista ancho-igual">
                 <li>Lo que se repite es un <strong>componente</strong>: chip de día, franja, tarjeta, opción de pago y botón.</li>
                 <li>Cada estado es una <strong>variante</strong> del mismo componente.</li>
-                <li>Las 6 pantallas usan <strong>instancias</strong>: un cambio se propaga a todas.</li>
+                <li>Las 6 pantallas usan <strong>componentes</strong>: un cambio se muestra en todas.</li>
             </ul>
         </div>
     </main>
