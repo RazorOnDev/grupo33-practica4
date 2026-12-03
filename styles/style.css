@@ -8,6 +8,20 @@
    Tamaños mínimos: títulos 40 px, texto 24 px, secundario 18 px
    ===================================================== */
 
+/* Fuentes guardadas en la carpeta fonts/ para que se vean igual
+   en cualquier ordenador, aunque no haya internet */
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter.woff2") format("woff2");
+    font-weight: 100 900;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("../fonts/jetbrains-mono.woff2") format("woff2");
+    font-weight: 100 800;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -491,11 +505,11 @@ code {
 }
 
 .apretado {
-    padding: 12px 24px;
+    padding: 8px 24px;
 }
 
 .apretado h1 {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .junta {
@@ -504,5 +518,5 @@ code {
 
 .caja-junta {
     padding: 10px 14px;
-    line-height: 1.22;
+    line-height: 1.18;
 }
