@@ -1,15 +1,3 @@
-/* =====================================================
-   Grupo 33 · PádelYa · Presentación final (Práctica 4)
-   Una sola hoja de estilos para las 11 cards.
-
-   Colores sacados de Figma:
-   #0B1C33 azul noche   #BFFF00 lima        #0B418A azul selección
-   #F3F3F3 gris fondo   #FFFFFF blanco      #FEF2F2 fondo de error
-   Tamaños mínimos: títulos 40 px, texto 24 px, secundario 18 px
-   ===================================================== */
-
-/* Fuentes guardadas en la carpeta fonts/ para que se vean igual
-   en cualquier ordenador, aunque no haya internet */
 @font-face {
     font-family: "Inter";
     src: url("../fonts/inter.woff2") format("woff2");
@@ -35,8 +23,6 @@ body {
     color: #0B1C33;
     background-color: #F3F3F3;
 }
-
-/* ---------- Barra de navegación (como la cabecera de la app) ---------- */
 
 header {
     background-color: #0B1C33;
